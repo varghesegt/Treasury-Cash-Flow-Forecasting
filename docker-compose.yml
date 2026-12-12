@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: treasury_warehouse_pg
+    environment:
+      POSTGRES_USER: ${TREASURY_PG_USER:-treasury}
+      POSTGRES_PASSWORD: ${TREASURY_PG_PASSWORD:-treasury_dev_pass}
+      POSTGRES_DB: ${TREASURY_PG_DB:-treasury_dw}
+    ports:
+      - "${TREASURY_PG_PORT:-5432}:5432"
+    volumes:
+      - treasury_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TREASURY_PG_USER:-treasury} -d ${TREASURY_PG_DB:-treasury_dw}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  treasury_pg_data:

@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_calendar_spine
+    description: Continuous daily calendar spine with treasury business-day and payroll indicators.
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - unique
+      - name: full_date
+        tests:
+          - not_null
+          - unique
+
+  - name: int_market_daily_panel
+    description: Forward-filled daily market and macro panel starting from earliest common trading date.
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - unique
+      - name: usd_aed
+        tests:
+          - not_null
+      - name: eur_usd
+        tests:
+          - not_null
+      - name: gbp_usd
+        tests:
+          - not_null
+      - name: brent_oil
+        tests:
+          - not_null
+      - name: gold_usd
+        tests:
+          - not_null
+      - name: us_10y_yield
+        tests:
+          - not_null
+      - name: us_3m_yield
+        tests:
+          - not_null
+
+  - name: int_cashflows_fx_converted
+    description: Cash-flow ledger converted to USD and AED at exact settlement-date FX rates.
+    columns:
+      - name: txn_id
+        tests:
+          - not_null
+          - unique
+      - name: signed_amount_usd
+        tests:
+          - not_null
+      - name: signed_amount_aed
+        tests:
+          - not_null

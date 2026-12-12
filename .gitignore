@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+data/warehouse/*.duckdb
+data/warehouse/*.duckdb.wal
+data/raw/cashflow_ledger.csv
+data/raw/market_series_daily.csv
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+.env

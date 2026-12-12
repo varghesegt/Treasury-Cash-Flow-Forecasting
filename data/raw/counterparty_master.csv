@@ -1,0 +1,15 @@
+counterparty_id,counterparty_name,country_iso3,sector,credit_rating,default_currency,payment_terms_days
+CP_001,Al-Futtaim Industrial Logistics LLC,ARE,Logistics,A-,AED,30
+CP_002,Emirates Polymer Distribution,ARE,Petrochemicals,BBB+,AED,45
+CP_003,Jebel Ali Marine Bunkering,ARE,Energy,BBB,USD,30
+CP_004,RheinWerk Maschinenbau GmbH,DEU,Industrial,A,EUR,45
+CP_005,NordHafen Components B.V.,NLD,Manufacturing,A-,EUR,30
+CP_006,Iberia Flow Systems S.A.,ESP,Distribution,BBB,EUR,60
+CP_007,Thames Precision Engineering Ltd,GBR,Components,BBB+,GBP,45
+CP_008,Clyde Marine Equipment PLC,GBR,Maritime,BBB,GBP,30
+CP_009,Gulf Coast Refining Supply Inc,USA,Energy,A,USD,30
+CP_010,Pacific Rim Freight Forwarders,SGP,Shipping,BBB+,USD,30
+CP_011,Atlantic Export Partners Corp,USA,Wholesale,A-,USD,45
+CP_012,MidEast Precision Metals FZCO,ARE,Metals,BBB+,USD,30
+CP_013,UAE Corporate Payroll Pool,ARE,Internal,AAA,AED,0
+CP_014,MENA Syndicated RCF Facility,ARE,Banking,AA-,USD,0

@@ -1,0 +1,17 @@
+treasury_warehouse:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('TREASURY_DUCKDB_PATH', '../data/warehouse/treasury.duckdb') }}"
+      schema: main
+      threads: 4
+    postgres:
+      type: postgres
+      host: "{{ env_var('TREASURY_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('TREASURY_PG_PORT', '5432') | as_number }}"
+      user: "{{ env_var('TREASURY_PG_USER', 'treasury') }}"
+      password: "{{ env_var('TREASURY_PG_PASSWORD', 'treasury_dev_pass') }}"
+      dbname: "{{ env_var('TREASURY_PG_DB', 'treasury_dw') }}"
+      schema: public
+      threads: 4

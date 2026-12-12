@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_market_series
+    description: Deduplicated daily market observations across FX, commodities, and US Treasury rates.
+    columns:
+      - name: market_obs_id
+        tests:
+          - not_null
+          - unique
+      - name: series_id
+        tests:
+          - not_null
+      - name: obs_date
+        tests:
+          - not_null
+      - name: close_value
+        tests:
+          - not_null
+
+  - name: stg_cashflow_ledger
+    description: Standardized multi-currency treasury AR/AP transactions with signed cash-flow convention.
+    columns:
+      - name: txn_id
+        tests:
+          - not_null
+          - unique
+      - name: settlement_date
+        tests:
+          - not_null
+      - name: flow_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["RECEIVABLE", "PAYABLE"]
+      - name: currency_code
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["USD", "AED", "EUR", "GBP"]
+      - name: signed_amount_ccy
+        tests:
+          - not_null
+
+  - name: stg_counterparties
+    description: Reference metadata for treasury counterparties and internal settlement accounts.
+    columns:
+      - name: counterparty_id
+        tests:
+          - not_null
+          - unique
