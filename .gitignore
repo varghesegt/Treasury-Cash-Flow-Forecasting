@@ -1,9 +1,7 @@
 .venv/
 __pycache__/
 *.py[cod]
-*.egg-info/
 .pytest_cache/
-.ruff_cache/
 data/warehouse/*.duckdb
 data/warehouse/*.duckdb.wal
 data/raw/cashflow_ledger.csv

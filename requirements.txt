@@ -1,0 +1,15 @@
+arch>=7.0
+curl-cffi>=0.10
+dbt-core>=1.9
+dbt-duckdb>=1.9
+dbt-postgres>=1.9
+duckdb>=1.1
+numpy>=1.26
+pandas>=2.2
+plotly>=5.24
+psycopg2-binary>=2.9
+pytest>=8.0
+scipy>=1.13
+statsmodels>=0.14
+streamlit>=1.39
+yfinance>=0.2.50
