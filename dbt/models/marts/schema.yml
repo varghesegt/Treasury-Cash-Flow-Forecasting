@@ -2,60 +2,56 @@ version: 2
 
 models:
   - name: dim_date
-    description: Calendar dimension across full treasury history.
     columns:
+      - name: date_key
+        tests: [not_null, unique]
+      - name: full_date
+        tests: [not_null, unique]
+
+  - name: dim_currency
+    columns:
+      - name: currency_key
+        tests: [not_null, unique]
+      - name: currency_code
+        tests: [not_null, unique]
+
+  - name: dim_counterparty
+    columns:
+      - name: counterparty_key
+        tests: [not_null, unique]
+      - name: counterparty_id
+        tests: [not_null, unique]
+
+  - name: dim_scenario
+    columns:
+      - name: scenario_key
+        tests: [not_null, unique]
+      - name: scenario_id
+        tests: [not_null, unique]
+
+  - name: fct_market_daily
+    columns:
+      - name: market_key
+        tests: [not_null, unique]
       - name: date_key
         tests:
           - not_null
           - unique
-      - name: full_date
-        tests:
-          - not_null
-          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: usd_aed
+        tests: [not_null]
+      - name: eur_usd
+        tests: [not_null]
+      - name: brent_oil
+        tests: [not_null]
 
-  - name: dim_currency
-    description: Currency dimension specifying FX quote conventions and peg regime.
-    columns:
-      - name: currency_key
-        tests:
-          - not_null
-          - unique
-      - name: currency_code
-        tests:
-          - not_null
-          - unique
-
-  - name: dim_counterparty
-    description: Counterparty dimension for receivables customers, suppliers, and debt syndicate.
-    columns:
-      - name: counterparty_key
-        tests:
-          - not_null
-          - unique
-      - name: counterparty_id
-        tests:
-          - not_null
-          - unique
-
-  - name: dim_scenario
-    description: Stress-test scenario dimension for Monte Carlo risk attribution.
-    columns:
-      - name: scenario_key
-        tests:
-          - not_null
-          - unique
-      - name: scenario_id
-        tests:
-          - not_null
-          - unique
-
-  - name: fct_cashflow_transactions
-    description: Transaction-grain corporate treasury cash-flow fact table.
+  - name: fct_cashflows
     columns:
       - name: cashflow_key
-        tests:
-          - not_null
-          - unique
+        tests: [not_null, unique]
       - name: date_key
         tests:
           - not_null
@@ -78,27 +74,9 @@ models:
                 to: ref('dim_counterparty')
                 field: counterparty_key
       - name: signed_amount_usd
-        tests:
-          - not_null
+        tests: [not_null]
 
-  - name: fct_market_daily
-    description: Business-day grain FX, commodity, yield, return, and realized-volatility fact table.
-    columns:
-      - name: market_key
-        tests:
-          - not_null
-          - unique
-      - name: date_key
-        tests:
-          - not_null
-          - unique
-          - relationships:
-              arguments:
-                to: ref('dim_date')
-                field: date_key
-
-  - name: fct_treasury_daily_summary
-    description: Business-day aggregated treasury liquidity position and macro panel.
+  - name: fct_treasury_daily
     columns:
       - name: date_key
         tests:
@@ -109,11 +87,4 @@ models:
                 to: ref('dim_date')
                 field: date_key
       - name: net_cashflow_usd
-        tests:
-          - not_null
-      - name: brent_oil
-        tests:
-          - not_null
-      - name: eur_usd
-        tests:
-          - not_null
+        tests: [not_null]
