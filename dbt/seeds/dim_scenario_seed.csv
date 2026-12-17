@@ -1,6 +1,0 @@
-scenario_id,scenario_name,rate_shock_bps,oil_shock_pct,fx_shock_pct,usd_aed_depeg_pct,vol_multiplier,corr_stress,description
-BASE_CASE,"Base Case",0.0,0.0,0.0,0.0,1.0,0.0,"Baseline SARIMAX cash-flow mean with calibrated GARCH(1,1) Student-t dynamics."
-RATE_SHOCK_200BPS,"Rate Shock (+200 bps)",200.0,0.0,-0.025,0.0,1.25,0.15,"Parallel +200 bps shift across US yield curve increasing floating debt service and FX funding stress."
-OIL_SHOCK_40PCT,"Oil Supply Shock (+40%)",25.0,0.40,-0.02,0.0,1.45,0.20,"Acute +40% Brent crude shock raising maritime freight and energy payables."
-STAGFLATION_JOINT,"Stagflation (+200 bps & +40% Oil)",200.0,0.40,-0.05,0.0,1.60,0.35,"Combined monetary tightening and energy shock with cross-asset correlation tightening."
-GCC_FX_TAIL,"FX & Peg Tail Stress",100.0,0.0,-0.08,0.025,1.75,0.40,"Severe risk-off FX drawdown (-8% EUR/GBP vs USD) with 2.5% USD/AED peg widening."

@@ -3,11 +3,7 @@ version: 2
 sources:
   - name: raw
     schema: raw
-    description: Raw ingested market series and corporate treasury subledger tables.
     tables:
       - name: market_series_daily
-        description: Daily FX, commodity futures, and US Treasury/macro series from Yahoo Finance and FRED.
       - name: cashflow_ledger
-        description: Multi-currency corporate accounts receivable and accounts payable transaction ledger.
       - name: counterparty_master
-        description: Corporate counterparty and internal funding entity reference table.

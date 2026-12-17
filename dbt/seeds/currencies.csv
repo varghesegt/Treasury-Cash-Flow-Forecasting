@@ -2,4 +2,4 @@ currency_code,currency_name,fx_regime,quote_convention,peg_to_usd,peg_rate
 USD,US Dollar,ANCHOR,IDENTITY,false,1.0
 AED,UAE Dirham,PEGGED,PER_USD,true,3.6725
 EUR,Euro,FLOATING,USD_PER_CCY,false,
-GBP,British Pound Sterling,FLOATING,USD_PER_CCY,false,
+GBP,British Pound,FLOATING,USD_PER_CCY,false,

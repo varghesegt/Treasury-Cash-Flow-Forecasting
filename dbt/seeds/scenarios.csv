@@ -1,0 +1,6 @@
+scenario_id,scenario_name,rate_shock_bps,oil_shock_pct,fx_shock_pct,aed_depeg_pct,vol_mult,description
+BASE_CASE,"Base Case",0.0,0.0,0.0,0.0,1.0,"Normal baseline market conditions from SARIMAX + GARCH(1,1)."
+RATE_SHOCK_200BPS,"Rate Shock (+200 bps)",200.0,0.0,-0.025,0.0,1.25,"US short rates jump +200 bps, raising floating debt service and FX pressure."
+OIL_SHOCK_40PCT,"Oil Supply Shock (+40%)",25.0,0.40,-0.02,0.0,1.45,"Brent crude spikes +40%, driving up shipping and energy payables."
+STAGFLATION_JOINT,"Stagflation (+200 bps & +40% Oil)",200.0,0.40,-0.05,0.0,1.60,"Rates +200 bps and oil +40% happening together with higher cross-asset correlation."
+GCC_FX_TAIL,"FX & Peg Tail Stress",100.0,0.0,-0.08,0.025,1.75,"EUR/GBP drop 8% vs USD alongside a 2.5% USD/AED peg widening."
