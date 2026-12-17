@@ -1,5 +1,5 @@
 select
-    {{ surrogate_key(['counterparty_id']) }} as counterparty_key,
+    md5(counterparty_id) as counterparty_key,
     counterparty_id,
     counterparty_name,
     country_iso3,
